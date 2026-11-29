@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2b">
+
+    <title>EcoTrackAI | Greener Living Starts Here</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <div class="brand">
+                <span class="brand-icon">🌍</span>
+                <span>EcoTrackAI</span>
+            </div>
+            <span class="nav-tag">AI-Powered Sustainability</span>
+        </nav>
+
+        <div class="hero-content">
+            <span class="eyebrow">YOUR PERSONAL ECO COMPANION</span>
+
+            <h1>Small actions.<br>Greener tomorrow.</h1>
+
+            <p>
+                Understand your everyday environmental habits
+                and discover smarter ways to live sustainably.
+            </p>
+
+            <div class="hero-note">
+                🌱 Every small step makes a difference.
+            </div>
+        </div>
+
+        <div class="hero-decoration">🌿</div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- CALCULATOR -->
+        <section class="calculator-card">
+
+            <div class="section-heading">
+                <span class="section-icon">🌱</span>
+
+                <div>
+                    <h2>Eco Habit Calculator</h2>
+                    <p>Tell us about your everyday habits.</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="name">Your Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="travel">Daily Travel Distance</label>
+                <div class="input-wrapper">
+                    <input
+                        type="number"
+                        id="travel"
+                        min="0"
+                        step="any"
+                        placeholder="Enter distance"
+                    >
+                    <span>km/day</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="electricity">Monthly Electricity Usage</label>
+                <div class="input-wrapper">
+                    <input
+                        type="number"
+                        id="electricity"
+                        min="0"
+                        step="any"
+                        placeholder="Enter electricity usage"
+                    >
+                    <span>kWh</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="plastic">Weekly Plastic Items</label>
+                <div class="input-wrapper">
+                    <input
+                        type="number"
+                        id="plastic"
+                        min="0"
+                        step="1"
+                        placeholder="Enter number of items"
+                    >
+                    <span>items</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="primary-button" onclick="calculate()">
+                    Calculate My Eco Index
+                    <span>→</span>
+                </button>
+
+                <button class="secondary-button" onclick="resetForm()">
+                    Reset
+                </button>
+            </div>
+
+            <p class="privacy-note">
+                🌿 Your everyday habits help create your personalized eco plan.
+            </p>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="results-section">
+
+            <div class="section-heading results-heading">
+                <span class="section-icon">📊</span>
+
+                <div>
+                    <h2>Your Sustainability Results</h2>
+                    <p>Explore your eco performance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card score-card">
+                    <span class="stat-icon">🌿</span>
+                    <p class="stat-label">Eco Habit Index</p>
+                    <h2 id="result"></h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <p class="stat-label">Your Badge</p>
+                    <h3 id="badge"></h3>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">⭐</span>
+                    <p class="stat-label">Eco Level</p>
+                    <p id="level"></p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">🎖️</span>
+                    <p class="stat-label">Achievement</p>
+                    <h3 id="achievement"></h3>
+                </article>
+
+            </div>
+
+
+            <!-- AI PLAN -->
+            <section class="content-card ai-card">
+
+                <div class="card-heading">
+                    <span class="large-icon">🤖</span>
+
+                    <div>
+                        <span class="card-tag">PERSONALIZED BY AI</span>
+                        <h2>Your AI Eco Plan</h2>
+                    </div>
+                </div>
+
+                <p id="tip" class="ai-content"></p>
+
+            </section>
+
+
+            <!-- ECO ADVISOR -->
+            <section class="content-card advisor-card">
+
+                <div class="card-heading">
+                    <span class="large-icon">💬</span>
+
+                    <div>
+                        <h2>Eco Advisor</h2>
+                        <p>Your personal sustainability guidance</p>
+                    </div>
+                </div>
+
+                <p id="advisor"></p>
+
+            </section>
+
+
+            <!-- ACTION PLAN -->
+            <section class="content-card">
+
+                <div class="card-heading">
+                    <span class="large-icon">📋</span>
+
+                    <div>
+                        <h2>Personalized Action Plan</h2>
+                        <p>Complete actions to track your progress.</p>
+                    </div>
+                </div>
+
+                <ul id="actionPlan"></ul>
+
+            </section>
+
+
+            <!-- DAILY CHALLENGE -->
+            <section class="content-card challenge-card">
+
+                <div class="card-heading">
+                    <span class="large-icon">🌱</span>
+
+                    <div>
+                        <span class="card-tag">TODAY'S MISSION</span>
+                        <h2>Daily Eco Challenge</h2>
+                    </div>
+                </div>
+
+                <p id="challenge">
+                    Complete one eco-friendly action today!
+                </p>
+
+            </section>
+
+
+            <!-- PROGRESS TRACKER -->
+            <section class="content-card progress-card">
+
+                <div class="card-heading">
+                    <span class="large-icon">📈</span>
+
+                    <div>
+                        <h2>Your Progress</h2>
+                        <p>Every completed action counts.</p>
+                    </div>
+                </div>
+
+                <progress id="progress" value="0" max="100"></progress>
+
+                <p id="progressText"></p>
+
+            </section>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section">
+
+            <span class="about-icon">🌍</span>
+
+            <h2>About EcoTrackAI</h2>
+
+            <p>
+                EcoTrackAI helps users understand their everyday
+                environmental habits based on travel, electricity
+                consumption, and plastic usage. It combines AI-powered
+                personalized sustainability suggestions, eco challenges,
+                achievements, and progress tracking to encourage
+                environmentally responsible habits.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="footer-brand">🌱 EcoTrackAI</div>
+
+        <p>Together for a Greener Planet 🌍</p>
+
+        <span>Small actions create a lasting impact.</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script type="module" src="/firebase-ai.js"></script>
+
+</body>
+</html>
