@@ -270,3 +270,6 @@ function resetForm() {
     document.getElementById("challenge").textContent =
         "Complete one eco-friendly action today!";
 }
+// Make functions available to HTML buttons
+window.calculate = calculate;
+window.resetForm = resetForm;

@@ -164,3 +164,13 @@ Developed by **B T Deeksha** for the **#BuildHybridAI 2026 Hackathon**.
 **Together for a Greener Planet 🌍**
 
 *Small actions create a lasting impact.*
+## 🌐 Live Application
+
+Try EcoTrackAI: https://ecotrackai-85f04.web.app
+
+### Verified Hybrid Inference
+
+- Chrome: successfully generated a personalized AI plan with `on_device` reported by the SDK.
+- Microsoft Edge: successfully generated a personalized AI plan with `in_cloud` reported by the SDK.
+
+These tests verify both inference sources in the tested browser environments.
